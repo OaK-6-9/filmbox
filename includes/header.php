@@ -42,10 +42,15 @@ function renderStars($rating) {
                     FILM<span class="text-brandGreen">BOX</span>
                 </a>
                 <div class="hidden md:flex items-center gap-6 text-xs font-bold uppercase tracking-widest text-brandText">
-                    <a href="index.php" class="hover:text-white transition">Activity</a>
-                    <a href="movies.php" class="hover:text-white transition">Films</a>
-                    <a href="search.php" class="hover:text-white transition">Search</a>
-                </div>
+    <a href="index.php" class="hover:text-white transition">Activity</a>
+    <a href="movies.php" class="hover:text-white transition">Films</a>
+    <a href="search.php" class="hover:text-white transition">Search</a>
+    
+    <!-- Admin-only Add Movie UI Option -->
+    <?php if (isset($_SESSION['is_admin']) && $_SESSION['is_admin']): ?>
+        <a href="add_movie.php" class="text-brandGreen hover:text-white transition">+ Add Film</a>
+    <?php endif; ?>
+</div>
             </div>
 
             <!-- User Auth Links -->
